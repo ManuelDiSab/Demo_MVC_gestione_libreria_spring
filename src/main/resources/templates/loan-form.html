@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nuovo Prestito</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body class="bg-light">
+
+<div th:replace="~{fragments/navbar :: menu}"></div>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow border-0">
+                <div class="card-header bg-success text-white text-center py-3">
+                    <h4 class="mb-0">New Loan</h4>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="alert alert-primary border-0 shadow-sm" role="alert" th:if="${message != null}" th:text="${message}"></div>
+
+                    <form th:action="@{/loans/save}" method="post" class="needs-validation" novalidate>
+
+                        <div class="mb-4">
+                            <label for="libri" class="form-label fw-bold">WHat book do you want to take on loan?</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="bi bi-book"></i></span>
+                                <select id="libri" name="libro" class="form-select" required>
+                                    <option value="" th:selected="${book.id == null}">Search a title...</option>
+
+                                    <option th:each="b : ${books}"  th:value="${b.id}"
+                                            th:text="${b.titolo}"  th:selected="${book.id != null and book.id == b.id}">
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="form-text">Available books.</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="users" class="form-label fw-bold">User</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="bi bi-person"></i>👤</span>
+                                <select id="users" name="user" class="form-select" required>
+                                    <option value="" disabled selected>Search a user...</option>
+                                    <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.nome}"></option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted">Loan date</label>
+                            <input type="text" class="form-control bg-light" th:value="${#calendars.format(#calendars.createNow(), 'dd/MM/yyyy')}" disabled>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg shadow-sm">
+                                Confirm
+                            </button>
+                            <a th:href="@{/loans}" class="btn btn-outline-secondary">
+                               Go back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

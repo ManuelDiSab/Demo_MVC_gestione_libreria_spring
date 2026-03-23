@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestione Libro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body class="bg-light">
+
+<div th:replace="~{fragments/navbar :: menu}"></div>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white p-3">
+                    <h4 class="mb-0" th:text="${libro.id == null ? 'Aggiungi Nuovo Libro' : 'Modifica Libro'}">Book form</h4>
+                </div>
+                <div class="alert alert-success" role="alert" th:if="${message != null}" th:text="${message}"></div>
+                <div class="alert alert-danger" role="alert" th:if="${error != null}" th:text="${error}"></div>
+                <div class="card-body p-4">
+                    <div class="alert alert-primary" role="alert" th:if="${message != null}" th:text="${message}"></div>
+
+                    <form th:action="@{/book/save}" method="POST" th:object="${libro}" class="needs-validation" novalidate>
+
+                        <input type="hidden" th:field="*{id}">
+
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label for="titolo" class="form-label fw-bold">Title*</label>
+                                <input type="text" class="form-control" id="titolo" th:field="*{titolo}" name="titolo" required>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="isbn" class="form-label fw-bold">ISBN*</label>
+                                <input type="text" class="form-control" id="isbn" th:field="*{isbn}" name="isbn" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="autore" class="form-label fw-bold">Authot</label>
+                                <select class="form-select" id="autore" th:field="*{autore}">
+                                    <option value=""> Select the author </option>
+                                    <option th:each="a : ${autori}" th:value="${a.id}" name="autore" th:text="${a.nome}"></option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="anno" class="form-label fw-bold">Year of release*</label>
+                                <input type="number" class="form-control" id="anno" th:field="*{annoPubblicazione}" name="anno" required>
+                            </div>
+
+                            <hr class="my-4">
+                            <h5 class="text-secondary">Book details</h5>
+
+                            <div class="col-12">
+                                <label for="urlImg" class="form-label fw-bold">URL Cover</label>
+                                <input type="text" class="form-control" name="imgUrl" id="urlImg" th:field="*{dettagli.urlImg}" placeholder="https://link-immagine.jpg">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="pagine" class="form-label fw-bold">Numebr of pages</label>
+                                <input type="text" class="form-control" name="n_pagine" id="pagine" th:field="*{dettagli.nPagine}">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="lingua" class="form-label fw-bold">Language</label>
+                                <input type="text" class="form-control" id="lingua" name="lingua" th:field="*{dettagli.lingua}">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="editore" class="form-label fw-bold">Editor</label>
+                                <input type="text" class="form-control" id="editore" name="editore" th:field="*{dettagli.editore}">
+                            </div>
+
+                            <div class="col-12 mt-4">
+                                <label class="form-label fw-bold">Categories</label>
+                                <div class="d-flex flex-wrap gap-3 p-3 bg-white border rounded" >
+                                    <div class="form-check" th:each="cat : ${categorie}">
+                                        <input class="form-check-input" type="checkbox" name="idsCategorie"
+                                               th:field="*{categorie}" th:value="${cat.id}" th:id="'cat' + ${cat.id}">
+                                        <label class="form-check-label" th:for="'cat' + ${cat.id}" th:text="${cat.nome}"></label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-3">
+                                <label for="sinossi" class="form-label fw-bold">Synopsis</label>
+                                <textarea class="form-control" id="sinossi" name="sinossi" rows="4" th:field="*{dettagli.sinossi}" placeholder="Insert the synopsis"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-5">
+                            <button type="submit" class="btn btn-primary btn-lg px-5">Save book</button>
+                            <a th:href="@{/}" class="btn btn-secondary btn-lg px-5">Back</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

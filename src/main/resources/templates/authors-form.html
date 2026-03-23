@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestione Autore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body class="bg-light">
+
+<div th:replace="~{fragments/navbar :: menu}"></div>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow border-0">
+                <div class="card-header bg-dark text-white py-3">
+                    <h4 class="mb-0 text-center">Author form</h4>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="alert alert-primary border-0 shadow-sm" role="alert" th:if="${message != null}" th:text="${message}"></div>
+
+                    <form th:action="@{/authors/save}" method="POST" th:object="${autore}" class="needs-validation" novalidate>
+
+                        <input type="hidden" th:field="*{id}">
+
+                        <div class="mb-4">
+                            <label for="nome" class="form-label fw-bold">Full name*</label>
+                            <input type="text" class="form-control form-control-lg" id="nome" th:field="*{nome}" placeholder="Es: Umberto Eco" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="nazionalita" class="form-label fw-bold">Nationality</label>
+                            <input type="text" class="form-control" id="nazionalita" th:field="*{nazionalita}" placeholder="Es: Italiana">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="biografia" class="form-label fw-bold">Biography</label>
+                            <textarea class="form-control" id="biografia" rows="5" th:field="*{biografia}" placeholder="Insert the author's biographyu"></textarea>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="row g-2">
+                            <div class="col-sm-8">
+                                <button type="submit" class="btn btn-primary btn-lg w-100 shadow-sm">
+                                    Save
+                                </button>
+                            </div>
+                            <div class="col-sm-4">
+                                <a th:href="@{/}" class="btn btn-secondary btn-lg w-100">
+                                    BAck
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <p class="text-center text-muted mt-4 small">
+                The fields marked with * are required
+            </p>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

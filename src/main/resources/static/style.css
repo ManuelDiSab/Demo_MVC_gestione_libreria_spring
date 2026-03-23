@@ -1,0 +1,19 @@
+
+.table{
+
+}
+a{
+    text-decoration:none;
+    color:black;
+}
+.lil-cover{
+    height:50px;
+    width:auto;
+    border-radius:3px;
+}
+tr{
+    vertical-align:middle;
+}
+.btn{
+    color:white !important;
+}

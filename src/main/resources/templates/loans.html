@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestione Prestiti</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <style>
+        .loan-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-left: 5px solid #dee2e6; /* Default grigio */
+        }
+        .loan-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        /* Colore laterale per prestiti attivi */
+        .loan-active {
+            border-left-color: #ffc107; /* Giallo avviso */
+            background-color: #fffdf5;
+        }
+        /* Colore laterale per prestiti chiusi */
+        .loan-closed {
+            border-left-color: #198754; /* Verde successo */
+            opacity: 0.8;
+        }
+        .status-dot {
+            height: 10px;
+            width: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div th:replace="~{fragments/navbar :: menu}"></div>
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">Gestione Prestiti</h1>
+        <a href="/" class="btn btn-outline-primary">Torna alla Home</a>
+    </div>
+
+    <div th:if="${message}" class="alert alert-info border-0 shadow-sm" th:text="${message}"></div>
+
+    <div class="row">
+        <div class="col-12" th:each="loan : ${prestiti}">
+            <div class="card mb-3 loan-card shadow-sm border-0"
+                 th:classappend="${loan.dataRestituzione == null ? 'loan-active' : 'loan-closed'}">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+
+                        <div class="col-md-4">
+                            <h6 class="text-muted small text-uppercase fw-bold mb-1">Libro in prestito</h6>
+                            <h5 class="mb-0 fw-bold text-dark" th:text="${loan.libro.titolo}">Titolo Libro</h5>
+                        </div>
+
+                        <div class="col-md-3">
+                            <h6 class="text-muted small text-uppercase fw-bold mb-1">Letto da</h6>
+                            <p class="mb-0 text-secondary">
+                                <i class="bi bi-person"></i> <span th:text="${loan.user.nome}">Nome Utente</span>
+                            </p>
+                        </div>
+
+                        <div class="col-md-3">
+                            <h6 class="text-muted small text-uppercase fw-bold mb-1">Data Inizio</h6>
+                            <p class="mb-0 text-secondary" th:text="${#temporals.format(loan.dataPrestito, 'dd MMMM yyyy')}">01 Gennaio 2024</p>
+                        </div>
+
+                        <div class="col-md-2 text-md-end mt-3 mt-md-0">
+
+                            <div th:if="${loan.dataRestituzione == null}">
+                                <div class="mb-2">
+                                    <span class="status-dot bg-warning"></span>
+                                    <span class="small fw-bold text-warning">In corso</span>
+                                </div>
+                                <a th:href="@{/loans/close/{id}(id=${loan.id})}" class="btn btn-warning btn-sm w-100 shadow-sm">
+                                    Chiudi ora
+                                </a>
+                            </div>
+
+                            <div th:if="${loan.dataRestituzione != null}">
+                                <div class="mb-2">
+                                    <span class="status-dot bg-success"></span>
+                                    <span class="small fw-bold text-success">Restituito</span>
+                                </div>
+                                <span class="badge bg-light text-success border border-success-subtle">
+                                    Chiuso il <span th:text="${#temporals.format(loan.dataRestituzione, 'dd/MM/yy')}"></span>
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 text-center py-5" th:if="${#lists.isEmpty(prestiti)}">
+            <div class="text-muted">
+                <p class="display-1">📦</p>
+                <h4>Nessun prestito registrato al momento</h4>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Books </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: menu}"></div>
+
+<div class="container w-50">
+    <h2 class="accordion-header">
+        Aggiungi o modifica una categoria
+    </h2>
+    <form th:action="@{/category/save}" method="post" th:object="${categoria}">
+        <input type="hidden" th:field="*{id}">
+        <div class="mb-3">
+            <label for="nome" class="form-label">Nome categoria</label>
+            <input type="text" class="form-control" id="nome" th:field="*{nome}" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Salva categoria</button>
+    </form>
+
+
+    <div class="alert alert-success" role="alert" th:if="${message != null}" th:text="${message}"></div>
+    <div class="alert alert-danger" role="alert" th:if="${error != null}" th:text="${error}"></div>
+
+
+</div>
+
+
+<h1 class="text-center">Categorie</h1>
+<div class="container w-75" >
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="categoria : ${categorie}">
+            <td th:text="${categoria.id}"></td>
+            <td th:text="${categoria.nome}"></td>
+            <td><a th:href="@{/category/delete/{id}(id=${categoria.id})}">
+                Elimina
+            </a></td>
+            <td><a th:href="@{/category/edit/{id}(id=${categoria.id})}">
+                Modifica
+            </a></td>
+        </tr>
+        </tbody>
+    </table>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+
+
+</div>
+</body>
+</html>
