@@ -15,15 +15,15 @@
 
 <div class="container w-50">
     <h2 class="accordion-header">
-        Aggiungi o modifica una categoria
+        Add or modify a category
     </h2>
     <form th:action="@{/category/save}" method="post" th:object="${categoria}">
         <input type="hidden" th:field="*{id}">
         <div class="mb-3">
-            <label for="nome" class="form-label">Nome categoria</label>
+            <label for="nome" class="form-label">Category name</label>
             <input type="text" class="form-control" id="nome" th:field="*{nome}" required>
         </div>
-        <button type="submit" class="btn btn-primary">Salva categoria</button>
+        <button type="submit" class="btn btn-primary">Save</button>
     </form>
 
 
@@ -34,13 +34,13 @@
 </div>
 
 
-<h1 class="text-center">Categorie</h1>
+<h1 class="text-center">Categories</h1>
 <div class="container w-75" >
     <table class="table table-striped">
         <thead>
         <tr>
             <th>ID</th>
-            <th>Nome</th>
+            <th>Name</th>
         </tr>
         </thead>
         <tbody>
@@ -48,10 +48,10 @@
             <td th:text="${categoria.id}"></td>
             <td th:text="${categoria.nome}"></td>
             <td><a th:href="@{/category/delete/{id}(id=${categoria.id})}">
-                Elimina
+                Delete
             </a></td>
             <td><a th:href="@{/category/edit/{id}(id=${categoria.id})}">
-                Modifica
+                Edit
             </a></td>
         </tr>
         </tbody>

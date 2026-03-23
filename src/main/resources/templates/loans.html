@@ -15,14 +15,13 @@
             transform: translateY(-3px);
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
-        /* Colore laterale per prestiti attivi */
+
         .loan-active {
-            border-left-color: #ffc107; /* Giallo avviso */
+            border-left-color: #ffc107;
             background-color: #fffdf5;
         }
-        /* Colore laterale per prestiti chiusi */
         .loan-closed {
-            border-left-color: #198754; /* Verde successo */
+            border-left-color: #198754;
             opacity: 0.8;
         }
         .status-dot {
@@ -41,8 +40,8 @@
 <div class="container py-5">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="fw-bold">Gestione Prestiti</h1>
-        <a href="/" class="btn btn-outline-primary">Torna alla Home</a>
+        <h1 class="fw-bold">Manage loans</h1>
+        <a href="/" class="btn btn-primary">Go back to homepage</a>
     </div>
 
     <div th:if="${message}" class="alert alert-info border-0 shadow-sm" th:text="${message}"></div>
@@ -55,20 +54,20 @@
                     <div class="row align-items-center">
 
                         <div class="col-md-4">
-                            <h6 class="text-muted small text-uppercase fw-bold mb-1">Libro in prestito</h6>
-                            <h5 class="mb-0 fw-bold text-dark" th:text="${loan.libro.titolo}">Titolo Libro</h5>
+                            <h6 class="text-muted small text-uppercase fw-bold mb-1">Loans</h6>
+                            <h5 class="mb-0 fw-bold text-dark" th:text="${loan.libro.titolo}">Book title</h5>
                         </div>
 
                         <div class="col-md-3">
-                            <h6 class="text-muted small text-uppercase fw-bold mb-1">Letto da</h6>
+                            <h6 class="text-muted small text-uppercase fw-bold mb-1">Read it from:</h6>
                             <p class="mb-0 text-secondary">
-                                <i class="bi bi-person"></i> <span th:text="${loan.user.nome}">Nome Utente</span>
+                                <i class="bi bi-person"></i> <span th:text="${loan.user.nome}">User name</span>
                             </p>
                         </div>
 
                         <div class="col-md-3">
-                            <h6 class="text-muted small text-uppercase fw-bold mb-1">Data Inizio</h6>
-                            <p class="mb-0 text-secondary" th:text="${#temporals.format(loan.dataPrestito, 'dd MMMM yyyy')}">01 Gennaio 2024</p>
+                            <h6 class="text-muted small text-uppercase fw-bold mb-1">Start date</h6>
+                            <p class="mb-0 text-secondary" th:text="${#temporals.format(loan.dataPrestito, 'dd MMMM yyyy')}"></p>
                         </div>
 
                         <div class="col-md-2 text-md-end mt-3 mt-md-0">
@@ -76,20 +75,20 @@
                             <div th:if="${loan.dataRestituzione == null}">
                                 <div class="mb-2">
                                     <span class="status-dot bg-warning"></span>
-                                    <span class="small fw-bold text-warning">In corso</span>
+                                    <span class="small fw-bold text-warning">Still in loan</span>
                                 </div>
                                 <a th:href="@{/loans/close/{id}(id=${loan.id})}" class="btn btn-warning btn-sm w-100 shadow-sm">
-                                    Chiudi ora
+                                    Close now
                                 </a>
                             </div>
 
                             <div th:if="${loan.dataRestituzione != null}">
                                 <div class="mb-2">
                                     <span class="status-dot bg-success"></span>
-                                    <span class="small fw-bold text-success">Restituito</span>
+                                    <span class="small fw-bold text-success">Gave it back.</span>
                                 </div>
                                 <span class="badge bg-light text-success border border-success-subtle">
-                                    Chiuso il <span th:text="${#temporals.format(loan.dataRestituzione, 'dd/MM/yy')}"></span>
+                                    Closed in <span th:text="${#temporals.format(loan.dataRestituzione, 'dd/MM/yy')}"></span>
                                 </span>
                             </div>
 
@@ -102,8 +101,7 @@
 
         <div class="col-12 text-center py-5" th:if="${#lists.isEmpty(prestiti)}">
             <div class="text-muted">
-                <p class="display-1">📦</p>
-                <h4>Nessun prestito registrato al momento</h4>
+                <h4>No loans at the moment</h4>
             </div>
         </div>
 
